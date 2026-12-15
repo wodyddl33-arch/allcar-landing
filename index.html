@@ -1142,7 +1142,7 @@ var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 var WH_URL = 'https://hook.eu1.make.com/2pfcwm5oe4mkq7lasuwmv2zduabjz2as';
 
 async function saveSB(d){
-  try{ var r=await fetch(SB_URL+'/rest/v1/landing_inquiries',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(d)}); return r.ok; }catch(e){return false;}
+  try{ var r=await fetch(SB_URL+'/rest/v1/landing_inquiries',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(d)}); return r.ok; }catch(e){return false;}
 }
 async function tg(msg){
   try{ await fetch(WH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg})}); }catch(e){}
